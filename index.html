@@ -1351,8 +1351,6 @@ function downloadBackupJson() {
 }
 function restoreBackupFromTextarea() {
   try {
-function restoreBackupFromTextarea() {
-  try {
     const parsed = JSON.parse(document.getElementById('backupTextarea').value);
     if (!parsed || !Array.isArray(parsed.clients) || !Array.isArray(parsed.orders)) { alert('올바른 백업 데이터 형식이 아닙니다.'); return; }
     saveState(parsed); document.getElementById('globalYm').value = state.currentYm || '2026-06'; closeModal('backupModal'); showToast('백업 데이터가 복원되었습니다.'); renderAll();

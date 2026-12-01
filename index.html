@@ -1337,8 +1337,7 @@ function exportLedgerCsv() {
   const headers = ['No','코드','거래처명','전미수','과세매출','면세매출','할인액','당월거래금','건수','입금액','수금률(%)','당미수','메모'];
   const lines = [headers.join(',')];
   rows.forEach(r => lines.push([r.idx, r.code, `"${r.name.replace(/"/g,'""')}"`, r.prevUnpaid, r.taxable, r.exempt, -r.dcAmt, r.curSales, r.orderCnt, r.deposit, r.collectRate, r.curUnpaid, `"${(r.memo||'').replace(/"/g,'""')}"`].join(',')));
-  const blob = new Blob(['﻿' + lines.join('
-')], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = `청해식품_거래처원장_${ym}.csv`; a.click(); URL.revokeObjectURL(url);
   showToast(`${ym} 원장 CSV 다운로드 완료`);
@@ -1350,6 +1349,8 @@ function downloadBackupJson() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = `청해식품_백업_${state.currentYm}.json`; a.click(); URL.revokeObjectURL(url);
 }
+function restoreBackupFromTextarea() {
+  try {
 function restoreBackupFromTextarea() {
   try {
     const parsed = JSON.parse(document.getElementById('backupTextarea').value);
